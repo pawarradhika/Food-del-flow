@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomato / Foodie — Food Delivery App Workflow</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="logo">Tomato</a>
+      <nav class="nav-links">
+        <a href="#top" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#customer-journey">Journey</a>
+        <a href="#admin-journey">Admin</a>
+        <a href="#tech-stack">Tech Stack</a>
+      </nav>
+      <a href="#customer-journey" class="nav-cta">Explore Workflow</a>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-eyebrow">Welcome to Tomato / Foodie</p>
+          <h1 class="hero-title">
+            Order your<br />
+            <span>favourite food here</span>
+          </h1>
+          <p class="hero-desc">
+            Choose from a diverse menu featuring a delectable array of dishes crafted with the finest ingredients and culinary expertise.
+          </p>
+          <div class="hero-actions">
+            <a href="#customer-journey" class="btn-primary">View Menu Flow</a>
+            <a href="#admin-journey" class="btn-outline">Admin Panel Flow</a>
+          </div>
+        </div>
+
+        <!-- Layered Storefront & Orders UI Mockups -->
+        <div class="hero-mockups">
+          <div class="mockup-card">
+            <div class="mini-nav">
+              <span class="mini-logo">Tomato</span>
+              <div class="mini-nav-right">
+                <span class="mini-nav-active">Home</span>
+                <span>Menu</span>
+                <span>Contact Us</span>
+                <span class="mini-signin">Sign In</span>
+              </div>
+            </div>
+            <div class="mini-banner">
+              <p class="mini-banner-title">Order your favourite food here</p>
+              <p class="mini-banner-sub">Explore 8 categories &amp; 32+ dishes</p>
+              <span class="mini-banner-btn">View Menu</span>
+            </div>
+            <div class="mini-dish-grid">
+              <div class="mini-dish-card">
+                <img src="assets/food_1.png" alt="Greek salad" class="mini-dish-img" />
+                <p class="mini-dish-name">Greek salad</p>
+                <p class="mini-dish-price">$12</p>
+              </div>
+              <div class="mini-dish-card">
+                <img src="assets/food_5.png" alt="Lasagna Rolls" class="mini-dish-img" />
+                <p class="mini-dish-name">Lasagna Rolls</p>
+                <p class="mini-dish-price">$14</p>
+              </div>
+              <div class="mini-dish-card">
+                <img src="assets/food_25.png" alt="Cheese Pasta" class="mini-dish-img" />
+                <p class="mini-dish-name">Cheese Pasta</p>
+                <p class="mini-dish-price">$12</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating MyOrders Preview -->
+          <div class="floating-order-card">
+            <div class="floating-order-head">
+              <strong style="color:#262626;">My Orders (/myorders)</strong>
+              <span class="track-pill">Track Order</span>
+            </div>
+            <div class="floating-order-body">
+              <p style="font-weight:500;">Greek salad x 2 , Veg salad x 1</p>
+              <div class="floating-order-row">
+                <span>$44.00 • Items: 2</span>
+                <span style="font-weight:700;"><span style="color:#ff6347;">●</span> Food Processing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Project Features</h2>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-icon icon-tomato">1</div>
+          <h3 class="card-title">Explore Menu &amp; Search</h3>
+          <p class="card-desc">
+            Discover our wide variety of dishes across Salad, Rolls, Deserts, Sandwich, Cake, Pure Veg, Pasta, and Noodles, plus live navbar dish search.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-orange">2</div>
+          <h3 class="card-title">Cart Totals &amp; Validation</h3>
+          <p class="card-desc">
+            Syncs <code style="font-size:12px;">cartData</code> with MongoDB, computes Subtotal + $2 Delivery Fee, and validates 10-digit phone numbers &amp; delivery fields.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-green">3</div>
+          <h3 class="card-title">Stripe Checkout &amp; COD</h3>
+          <p class="card-desc">
+            Supports Online Payment (Stripe) with <code style="font-size:12px;">/verify</code> confirmation and Cash on Delivery, plus live order tracking on <code style="font-size:12px;">/myorders</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Journey -->
+    <section id="customer-journey" class="journey-section">
+      <div class="section-header">
+        <p class="section-eyebrow">— Workflow —</p>
+        <h2 class="section-title">The Customer's Journey</h2>
+      </div>
+
+      <!-- Step 01 -->
+      <div class="step-row">
+        <div class="step-visual-box">
+          <div class="step-inner-card">
+            <div class="step-meta-row">
+              <strong style="color:#262626;">Explore Our Menu</strong>
+              <span style="color:#747474;">Top dishes near you</span>
+            </div>
+            <div class="category-strip">
+              <span class="cat-pill active">Salad</span>
+              <span class="cat-pill">Rolls</span>
+              <span class="cat-pill">Deserts</span>
+              <span class="cat-pill">Sandwich</span>
+              <span class="cat-pill">Cake</span>
+              <span class="cat-pill">Pure Veg</span>
+            </div>
+            <div class="grid-2">
+              <div class="food-card-mini">
+                <img src="assets/food_1.png" alt="Greek salad" class="food-card-img" />
+                <div class="food-card-top">
+                  <span style="font-size:12px;font-weight:600;color:#262626;">Greek salad</span>
+                  <span class="qty-pill">- 1 +</span>
+                </div>
+                <p style="font-size:12px;color:#676767;margin-top:4px;">Essential nutrients</p>
+                <p style="font-size:12px;font-weight:700;color:#ff6347;margin-top:4px;">$12</p>
+              </div>
+              <div class="food-card-mini">
+                <img src="assets/food_2.png" alt="Veg salad" class="food-card-img" />
+                <div class="food-card-top">
+                  <span style="font-size:12px;font-weight:600;color:#262626;">Veg salad</span>
+                  <span class="add-pill">+</span>
+                </div>
+                <p style="font-size:12px;color:#676767;margin-top:4px;">Fresh garden mix</p>
+                <p style="font-size:12px;font-weight:700;color:#ff6347;margin-top:4px;">$18</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-text-col">
+          <p class="step-label">Step 01</p>
+          <h3 class="step-heading">Home &amp; Explore Menu</h3>
+          <p class="card-desc">
+            Customers land on <code style="font-size:12px;">/</code> with the hero <code style="font-size:12px;">View Menu</code> button, <code style="font-size:12px;">Explore Our Menu</code> category filter (highlighted with a <code style="font-size:12px;">#ff6347</code> active ring), navbar dish search, and <code style="font-size:12px;">FoodItem</code> add/remove counters.
+          </p>
+          <div class="badge-row">
+            <span class="route-pill">/</span>
+            <span class="tag-public">Public</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 02 -->
+      <div class="step-row">
+        <div class="step-text-col order-lg-1">
+          <p class="step-label">Step 02</p>
+          <h3 class="step-heading">LoginPopup Authentication</h3>
+          <p class="card-desc">
+            Clicking <code style="font-size:12px;">Sign In</code> opens the modal with Login / Sign Up toggle, terms checkbox, and green confirmation banner (<code style="font-size:12px;">#d4edda</code>). Logging in saves the JWT <code style="font-size:12px;">token</code> and loads <code style="font-size:12px;">cartData</code>; <code style="font-size:12px;">Logout</code> clears state and returns to <code style="font-size:12px;">/</code>.
+          </p>
+          <div class="badge-row">
+            <span class="route-pill">/api/user/login</span>
+            <span class="route-pill">/api/user/register</span>
+            <span class="tag-auth">Authentication</span>
+          </div>
+        </div>
+        <div class="step-visual-box order-lg-2">
+          <div class="grid-2-lg">
+            <div class="step-inner-card">
+              <strong style="font-size:12px;color:#262626;">Login</strong>
+              <div class="mock-input">Enter your email</div>
+              <div class="mock-input">Enter your password</div>
+              <div class="mock-btn-tomato">Login</div>
+            </div>
+            <div class="step-inner-card">
+              <strong style="font-size:12px;color:#262626;">Sign Up</strong>
+              <div class="mock-input">Enter your name</div>
+              <div class="mock-btn-tomato">Create Account</div>
+              <div class="mock-success">Account created!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 03 -->
+      <div class="step-row">
+        <div class="step-visual-box">
+          <div class="grid-2-lg">
+            <div class="step-inner-card">
+              <strong style="font-size:12px;color:#111111;">Cart Totals (/cart)</strong>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:#555555;"><span>Subtotal</span><span>$24</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:#555555;"><span>Delivery Fee</span><span>$2</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#111111;border-top:1px solid #e2e2e2;padding-top:6px;"><span>Total</span><span>$26</span></div>
+              <div class="mock-btn-tomato">PROCEED TO CHECKOUT</div>
+              <div class="promo-bar">
+                <span class="promo-text">promo code</span>
+                <span class="promo-btn">Submit</span>
+              </div>
+            </div>
+            <div class="step-inner-card" style="background-color:#f9f9f9;border-color:#d9d9d9;">
+              <strong style="font-size:12px;color:#111111;">Delivery Information</strong>
+              <div class="mock-input-light">First &amp; Last Name</div>
+              <div class="mock-input-light">Phone (10 digits)</div>
+              <div style="font-size:12px;color:#444444;display:flex;flex-direction:column;gap:2px;">
+                <strong>Payment Method</strong>
+                <span>• Online Payment (Stripe)</span>
+                <span>• Cash on Delivery</span>
+              </div>
+              <div class="mock-btn-orange">PROCEED TO PAYMENT</div>
+            </div>
+          </div>
+        </div>
+        <div class="step-text-col">
+          <p class="step-label">Step 03</p>
+          <h3 class="step-heading">Cart &amp; Delivery Checkout</h3>
+          <p class="card-desc">
+            On <code style="font-size:12px;">/cart</code>, users review items, remove quantities (<code style="font-size:12px;">x</code>), test promo codes, and click <code style="font-size:12px;">PROCEED TO CHECKOUT</code>. On <code style="font-size:12px;">/order</code>, Delivery Information validates names, address, zip code, and an exact 10-digit phone number before choosing Stripe or Cash on Delivery.
+          </p>
+          <div class="badge-row">
+            <span class="route-pill">/cart</span>
+            <span class="route-pill">/order</span>
+            <span class="tag-protected">Auth required</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 04 -->
+      <div class="step-row">
+        <div class="step-text-col order-lg-1">
+          <p class="step-label">Step 04</p>
+          <h3 class="step-heading">Payment Verify &amp; My Orders</h3>
+          <p class="card-desc">
+            Stripe Checkout returns to <code style="font-size:12px;">/verify</code> (<code style="font-size:12px;">tomato</code> spinner): <code style="font-size:12px;">success=true</code> marks <code style="font-size:12px;">payment: true</code> and navigates to <code style="font-size:12px;">/myorders</code> (<code style="font-size:12px;">success=false</code> deletes the unpaid order). Cash on Delivery jumps directly to <code style="font-size:12px;">/myorders</code>.
+          </p>
+          <div class="badge-row">
+            <span class="route-pill">/verify</span>
+            <span class="route-pill">/myorders</span>
+            <span class="tag-protected">Auth required</span>
+          </div>
+        </div>
+        <div class="step-visual-box order-lg-2">
+          <div class="step-inner-card">
+            <div class="step-meta-row">
+              <strong style="color:#262626;">My Orders</strong>
+              <span style="color:#747474;">Newest orders first</span>
+            </div>
+            <div class="order-row-card">
+              <div>
+                <p style="font-weight:500;">Greek salad x 2 , Cheese Pasta x 1</p>
+                <p style="margin-top:2px;">$38.00 • Items: 2</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-weight:700;"><span style="color:#ff6347;">●</span> Food Processing</span>
+                <span class="track-pill" style="padding:6px 12px;">Track Order</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Journey -->
+    <section id="admin-journey" class="section-block">
+      <div class="section-header">
+        <p class="section-eyebrow">— Workflow —</p>
+        <h2 class="section-title">The Admin's Journey</h2>
+      </div>
+      <div class="grid-3">
+        <div class="admin-card">
+          <div class="admin-preview">
+            <div class="upload-box">Upload Image</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span>Category: Salad</span>
+              <span class="admin-add-btn">ADD</span>
+            </div>
+          </div>
+          <div class="step-text-col">
+            <p class="step-label">Phase 01</p>
+            <h3 class="card-title">Add Items (/ or /add)</h3>
+            <p class="card-desc">
+              Upload dish photo via Multer, validate name, description, category, and positive price, and save via <code style="font-size:12px;">/api/food/add</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-preview" style="color:#454545;">
+            <strong style="color:#6d6d6d;">All foods list</strong>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #e2e2e2;padding-bottom:4px;">
+              <span>Greek salad • $12</span>
+              <span style="font-weight:700;color:#ff6347;">X</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span>Veg Noodles • $12</span>
+              <span style="font-weight:700;color:#ff6347;">X</span>
+            </div>
+          </div>
+          <div class="step-text-col">
+            <p class="step-label">Phase 02</p>
+            <h3 class="card-title">List Items (/list)</h3>
+            <p class="card-desc">
+              Fetch all dishes from <code style="font-size:12px;">/api/food/list</code> and delete items plus uploaded images with <code style="font-size:12px;">/api/food/remove</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-preview" style="color:#454545;">
+            <strong style="color:#262626;">Order Page • $38</strong>
+            <div class="status-select-mock">Out for delivery ▾</div>
+          </div>
+          <div class="step-text-col">
+            <p class="step-label">Phase 03</p>
+            <h3 class="card-title">Orders (/orders)</h3>
+            <p class="card-desc">
+              Review customer delivery address and update order status (<code style="font-size:12px;">Food Processing</code> → <code style="font-size:12px;">Out for delivery</code> → <code style="font-size:12px;">Delivered</code>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech-stack" class="section-block">
+      <div class="section-header">
+        <p class="section-eyebrow">— Our Backend —</p>
+        <h2 class="section-title">Project Tech Stack</h2>
+      </div>
+      <div class="grid-4">
+        <div class="tech-card">
+          <div class="tech-icon icon-tomato" style="color:#49557e;">UI</div>
+          <h3 style="font-size:1rem;font-weight:700;color:#262626;">React + Vite</h3>
+          <p style="font-size:0.75rem;color:#676767;line-height:1.6;">Storefront &amp; Admin SPAs with React Router and StoreContext state.</p>
+          <div><span class="tech-pill" style="background-color:#fff2ef;color:#ff4c24;">Frontend</span></div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon icon-tomato">API</div>
+          <h3 style="font-size:1rem;font-weight:700;color:#262626;">Node &amp; Express</h3>
+          <p style="font-size:0.75rem;color:#676767;line-height:1.6;">REST routes for <code>/api/user</code>, <code>/api/food</code>, <code>/api/cart</code>, <code>/api/order</code> &amp; <code>/images</code>.</p>
+          <div><span class="tech-pill" style="background-color:#fff2ef;color:#ff4c24;">Backend</span></div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon icon-green">DB</div>
+          <h3 style="font-size:1rem;font-weight:700;color:#262626;">MongoDB Atlas</h3>
+          <p style="font-size:0.75rem;color:#676767;line-height:1.6;">Stores <code>foodModel</code>, <code>userModel</code> (<code>cartData</code>), and <code>orderModel</code>.</p>
+          <div><span class="tech-pill" style="background-color:#d4edda;color:#155724;">Database</span></div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon icon-orange">PAY</div>
+          <h3 style="font-size:1rem;font-weight:700;color:#262626;">Stripe &amp; COD</h3>
+          <p style="font-size:0.75rem;color:#676767;line-height:1.6;">USD Stripe Checkout sessions with <code>/verify</code> callback plus Cash on Delivery.</p>
+          <div><span class="tech-pill" style="background-color:#fff8f0;color:#ff7f00;">Payments</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="cta-banner">
+      <h2 class="section-title" style="color:#ffffff;">Ready to order your favourite food?</h2>
+      <p style="font-size:0.95rem;color:rgba(255,255,255,0.9);max-width:36rem;margin:0 auto;">
+        From Explore Menu and synced Cart totals to Stripe/COD checkout and Admin order updates, every step works end-to-end.
+      </p>
+      <div style="padding-top:0.5rem;">
+        <a href="#top" class="cta-btn">Back to Top</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <p class="logo">Tomato</p>
+          <p style="font-size:0.75rem;color:rgba(217,217,217,0.9);line-height:1.6;">
+            Discover our wide variety of delicious dishes crafted with the finest ingredients and culinary expertise.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">COMPANY</h3>
+          <ul class="footer-list">
+            <li>Home</li>
+            <li>About Us</li>
+            <li>Delivery</li>
+            <li>Privacy Policy</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">GET IN TOUCH</h3>
+          <ul class="footer-list">
+            <li>+123-456-7890</li>
+            <li>Email: contact@foodie.com</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-hr" />
+      <p class="footer-copy">Copyright &copy; 2024 Foodie. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
